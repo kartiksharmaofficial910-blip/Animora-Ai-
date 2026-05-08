@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "subscriptionPlan": { "type": "string", "enum": ["free", "premium"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "subscriptionPlan", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Animation project",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "fps": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "isPublic": { "type": "boolean" }
+      },
+      "required": ["ownerId", "title", "fps", "createdAt", "updatedAt", "isPublic"]
+    },
+    "Frame": {
+      "title": "Frame",
+      "description": "Animation frame",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "index": { "type": "number" },
+        "data": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["projectId", "index", "data", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Stores user profiles"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "Project" },
+      "description": "Stores user animation projects"
+    },
+    "/projects/{projectId}/frames/{frameId}": {
+      "schema": { "$ref": "Frame" },
+      "description": "Stores frames of an animation project"
+    }
+  }
+}

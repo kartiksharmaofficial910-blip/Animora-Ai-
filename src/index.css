@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Trap', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-base: #050505;
+  --color-surface: #121212;
+  --color-surface-hover: #1e1e1e;
+  --color-border: #262626;
+  --color-accent: #a855f7; /* Purple-500 */
+  --color-accent-hover: #9333ea; /* Purple-600 */
+  --color-accent-neon: #d946ef; /* Fuchsia for neon pop */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-base);
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+}
